@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>編輯筆記 - Noty</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notes.css">
+    <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="css/edit-note.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/favorite-styles.css">
+    <link rel="stylesheet" href="css/download-page.css">
+    <link rel="stylesheet" href="css/share-page.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/favorite-handler.js"></script>
+    <script src="js/download-page.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/icon.jpg" alt="NT Logo" class="logo-img">
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <button id="save_note" class="noteContent">
+            <i class="fas fa-save"></i>
+            <span class="save-text">儲存</span>
+        </button>
+
+        <input type="text" id="note_name" class="input_note_name" placeholder="請輸入筆記標題" />
+
+
+        <div class="user-info">
+            <span id="username"></span>
+
+            <div class="user-avatar"></div>
+            <div class="user-dropdown">
+                <button id="logoutBtn">登出</button>
+            </div>
+        </div>
+        <!-- 收起按鈕移到這裡 -->
+        <button class="tools-toggle" title="收起/展開工具面板">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </header>
+    <main class="edit-note-container">
+        <aside class="sidebar collapsed">
+            <nav>
+                <ul>
+                    <li><a href="notes.html"><i class="fas fa-home"></i><span>首頁</span></a></li>
+                    <li><a href="trash.html"><i class="fas fa-trash"></i><span>垃圾桶</span></a></li>
+                    <hr class="sidebar-divider">
+                    <li class="files-section">
+
+                        <div class="files-header">
+                            <div class="nb_top">
+                                <span id="notebook_"><i class="fas fa-book"></i></span>
+                                <button id="select_nb" class="s_notebook" title="選擇其他筆記本"><i
+                                        class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <!-- 筆記本下拉面板 -->
+                            <div id="notebookSelectorPanel" class="nb_pick_Panel">
+                                <div>
+                                    <input id="newNotebookInput" type="text" placeholder="新增筆記本"
+                                        class="nb_ninput_Panel">
+                                    <button id="createNotebookBtn" class="nb_addbtn_Panel"><i
+                                            class="fas fa-plus"></i></button>
+                                </div>
+                                <hr>
+                                <div id="notebookList">
+                                    <!-- 筆記本清單動態插入 -->
+                                </div>
+                            </div>
+                            <hr class="sidebar-ins-divider">
+                            <div class="nb_bottom">
+                                <button id="more-set" class="more-btn" title="更多選項"><i
+                                        class="fas fa-ellipsis-h"></i></button>
+                                <hr class="sidebar-canter-divider">
+                                <button class="nb_add-btn" title="新增筆記"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <hr class="sidebar-ins2-divider">
+                        </div>
+
+                        <div id="notesInCurrentBook" class="editor-notes-list"><!-- 筆記本會動態添加在這裡 --></div>
+
+
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="note-content">
+            <!-- 編輯區域 -->
+            <div id="editor">
+                <div id="chatOutputContainer" style="border: 0px solid #ccc;"></div>
+            </div>
+        </section>
+
+
+        <aside class="tools-panel">
+
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜尋...">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+
+            <div class="tools-tabs">
+                <button class="tab-btn active" data-tab="edit" title="編輯">
+                    <i class="fas fa-pencil-alt"></i>
+                </button>
+                <button class="tab-btn" data-tab="download" title="下載">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="tab-btn" data-tab="share" title="分享">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <button id="favoriteBtn" class="favorite-btn" title="加入最愛">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- 分頁內容區 -->
+            <div class="tab-content">
+                <!-- 編輯分頁 - 包含原有的所有工具區塊 -->
+                <div class="tab-pane active" id="editTab">
+
+                    <div class="tools-scroll">
+
+                        <div class="tool-section">
+                            <h3>字型</h3>
+                            <div class="text-tools">
+                                <!-- 文字樣式按鈕 -->
+                                <div class="text-style">
+                                    <button data-style="bold" title="粗體"><i class="fas fa-bold"></i></button>
+                                    <button data-style="italic" title="斜體"><i class="fas fa-italic"></i></button>
+                                    <button data-style="underline" title="底線"><i class="fas fa-underline"></i></button>
+                                    <button id="strikethroughBtn" title="文字刪除線"><i
+                                            class="fas fa-strikethrough"></i></button>
+                                    <button id="superscriptBtn" title="上標"><i class="fas fa-superscript"></i></button>
+                                    <button id="subscriptBtn" title="下標"><i class="fas fa-subscript"></i></button>
+                                    <button id="caseToggleBtn" title="大小寫轉換">Aa</button>
+                                    <button id="highlightBtn" title="螢光筆"><i class="fas fa-highlighter"></i></button>
+                                    <div class="dropdown">
+                                        <button id="textStyleBtn" title="樣式"><i class="fas fa-font"></i></button>
+                                        <div class="dropdown-content text-styles" id="textStyleOptions">
+                                            <a href="#" class="text-style-option" data-style="heading1">標題 1</a>
+                                            <a href="#" class="text-style-option" data-style="heading2">標題 2</a>
+                                            <a href="#" class="text-style-option" data-style="heading3">標題 3</a>
+                                            <a href="#" class="text-style-option" data-style="subheading">副標題</a>
+                                            <a href="#" class="text-style-option" data-style="paragraph">內文</a>
+                                            <a href="#" class="text-style-option" data-style="highlight">鮮明強調</a>
+                                            <a href="#" class="text-style-option" data-style="bright-reference">區別強調</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="font-settings">
+                                <select id="font-family">
+                                    <optgroup label="中文字體">
+                                        <option value="標楷體">標楷體</option>
+                                        <option value="新細明體">新細明體</option>
+                                        <option value="微軟正黑體">微軟正黑體</option>
+                                    </optgroup>
+                                    <optgroup label="英文字體">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Helvetica">Helvetica</option>
+                                        <option value="Times New Roman">Times New Roman</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Verdana">Verdana</option>
+                                        <option value="Georgia">Georgia</option>
+                                    </optgroup>
+                                </select>
+                                <div class="color-size">
+                                    <input type="color" id="font-color">
+                                    <select id="font-size">
+                                        <option value="">選擇大小</option>
+                                        <option value="12">12px</option>
+                                        <option value="14">14px</option>
+                                        <option value="16">16px</option>
+                                        <option value="18">18px</option>
+                                        <option value="20">20px</option>
+                                        <option value="24">24px</option>
+                                        <option value="28">28px</option>
+                                        <option value="32">32px</option>
+                                        <option value="64">64px</option>
+                                        <option value="128">128px</option>
+                                    </select>
+                                    <input type="number" id="custom-font-size" style="display: none;" min="1" max="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 段落區塊 -->
+                        <div class="tool-section">
+                            <h3>段落</h3>
+                            <div id="paragraph-tool" class="paragraph-tools">
+
+                                <div class="text-align">
+                                    <button data-align="Left" title="靠左對齊"><i class="fas fa-align-left"></i></button>
+                                    <button data-align="Center" title="置中對齊"><i
+                                            class="fas fa-align-center"></i></button>
+                                    <button data-align="Right" title="靠右對齊"><i class="fas fa-align-right"></i></button>
+                                    <button data-align="Full" title="左右對齊"><i class="fas fa-align-justify"></i></button>
+                                </div>
+
+                                <div class="indent-line-tools">
+                                    <button id="decreaseIndentBtn" title="減少縮排"><i class="fas fa-outdent"></i></button>
+                                    <button id="increaseIndentBtn" title="增加縮排"><i class="fas fa-indent"></i></button>
+                                    <div class="dropdown">
+                                        <button id="lineHeightBtn" title="調整行距"><i
+                                                class="fas fa-text-height"></i></button>
+                                        <div class="dropdown-content line-height-options" id="lineHeightDropdown"
+                                            style="display:none;">
+                                            <a href="#" data-line-height="1.0">1.0</a>
+                                            <a href="#" data-line-height="1.15">1.15</a>
+                                            <a href="#" data-line-height="1.5">1.5</a>
+                                            <a href="#" data-line-height="2.0">2.0</a>
+                                            <a href="#" data-line-height="2.5">2.5</a>
+                                            <a href="#" data-line-height="3.0">3.0</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tool-section">
+                            <h3>插入</h3>
+                            <div class="insert-tools">
+                                <div class="text-align">
+                                    <button id="insertImageBtn" title="插入圖片"><i class="fas fa-image"></i></button>
+                                    <button id="insertTableBtn" title="新增表格"><i class="fas fa-table"></i></button>
+                                    <div class="dropdown">
+                                        <button id="insertListBtn" title="新增列表"><i class="fas fa-list"></i></button>
+                                        <div class="dropdown-content">
+                                            <a href="#" onclick="applyListStyle('disc')">項目符號</a>
+                                            <a href="#" onclick="applyListStyle('decimal')">數字序列</a>
+                                        </div>
+                                    </div>
+                                    <button id="insertLineBtn" title="插入分隔線"><i class="fas fa-minus"></i></button>
+                                </div>
+                                <div class="text-align">
+                                    <button id="insertShapeBtn" title="新增圖形"><i class="fas fa-shapes"></i></button>
+                                    <div class="chart-dropdown" title="新增圖表">
+                                        <button id="chartDropdownBtn">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                        <div id="chartDropdownMenu" class="dropdown-menu hidden">
+                                            <div class="dropdown-item" data-type="bar">長條圖</div>
+                                            <div class="dropdown-item" data-type="line">折線圖</div>
+                                            <div class="dropdown-item" data-type="pie">圓餅圖</div>
+                                        </div>
+                                    </div>
+                                    <button id="insertLinkBtn" title="插入連結"><i class="fas fa-link"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tool-section">
+
+
+                            <h3>工具</h3>
+                            <button id="showinputbtn" onclick="showInputAtCursor()" class="tool-btn"
+                                data-tool="generate-note"> <!-- -->
+                                <i class="fas fa-robot"></i> <span>生成筆記</span>
+                            </button>
+                            <button id="submitBtn" class="tool-btn" data-tool="create-summary">
+                                <i class="fas fa-file-alt"></i> <span>相關資訊</span>
+                            </button>
+
+                            <button class="tool-btn" data-tool="speech-to-text">
+                                <i class="fas fa-microphone"></i> <span>語音轉文字</span>
+                            </button>
+
+                            <!-- Chat container -->
+                            <div class="chat-container">
+                                <div class="chat-messages" id="chatMessages">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下載分頁 -->
+                <div class="tab-pane" id="downloadTab">
+                    <div class="download-container">
+
+                        <div class="file-filters">
+                            <label>下載格式</label>
+                            <span class="filter-option active" data-format="pdf">PDF</span>
+                        </div>
+
+                        <div class="filename-section">
+                            <input type="text" id="filenameInput" name="filenameInput" placeholder="請輸入要儲存的檔名">
+                        </div>
+
+                        <button id="downloadButton" name="downloadButton" class="download-btn">下載</button>
+                    </div>
+                </div>
+
+                <!-- 分享分頁 -->
+                <div class="tab-pane" id="shareTab">
+                    <div class="share-container">
+                        <div class="section">
+                            <div>
+                                <label>分享檔案</label>
+                            </div>
+                            <div class="input-container">
+                                <input type="email" id="email-input" name="email" placeholder="請輸入電子郵件">
+                            </div>
+                            <button id="sendEmailBtn" class="share-btn">寄送</button>
+                        </div>
+                    </div>
+                </div>
+        </aside>
+
+        <div id="shapeOptions" class="shape-options" style="display: none;">
+            <select id="shapeType">
+                <option value="circle">圓形</option>
+                <option value="triangle">三角形</option>
+                <option value="square">正方形</option>
+            </select>
+            <input type="color" id="shapeColor" value="#000000">
+            <input type="number" id="shapeSize" min="10" max="200" value="50">
+            <button id="confirmShape">確認</button>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/chart-helper.js"></script>
+    <script src="js/tools-panel.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="js/edit-note.js"></script>
+
+
+
+    <script>
+        function applyListStyle(style) {
+            const selection = window.getSelection();
+            const range = selection.getRangeAt(0);
+            const listElement = document.createElement(style === 'disc' ? 'ul' : 'ol');
+
+            if (style === 'disc') {
+                listElement.style.listStyleType = 'disc';
+            } else {
+                listElement.style.listStyleType = style;
+            }
+
+            const listItem = document.createElement('li');
+            listItem.appendChild(range.extractContents());
+            listElement.appendChild(listItem);
+            range.insertNode(listElement);
+        }
+    </script>
+
+    <script>
+        // 監聽 submitBtn 按鈕的點擊事件
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            // 獲取編輯區域的 HTML 內容
+            const editorContent = document.getElementById('editor').innerHTML;
+            console.log('編輯器內容:', editorContent);
+            const submitBtn = document.getElementById("submitBtn");
+
+            // 發送到後端
+            fetch('http://127.0.0.1:5001/api', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ content: editorContent }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const chatMessages = document.getElementById('chatMessages');
+
+                    if (chatMessages) {
+                        // 清空舊的關鍵字與搜尋結果
+                        chatMessages.innerHTML = '';
+
+                        // 檢查後端返回的狀態
+                        if (data.status !== "success") {
+                            const errorDiv = document.createElement('div');
+                            errorDiv.className = 'chat-message ai';
+                            errorDiv.textContent = data.message || '處理失敗，請稍後再試！';
+                            chatMessages.appendChild(errorDiv);
+                            chatMessages.scrollTop = chatMessages.scrollHeight;
+                            submitBtn.className = "tool-btn";
+                            return;
+                        }
+
+                        // 創建關鍵字區塊
+                        const keywordsDiv = document.createElement('div');
+                        keywordsDiv.className = 'chat-message ai keywords-container';
+
+                        // 添加標題
+                        const title = document.createElement('strong');
+                        title.textContent = '筆記中最常出現（點選按鈕即可了解相關資訊）：';
+                        keywordsDiv.appendChild(title);
+
+                        // 創建按鈕區域
+                        const buttonContainer = document.createElement('div');
+                        buttonContainer.className = 'keyword-buttons';
+
+                        // 依序處理每個關鍵字（使用 keywords_search）
+                        data.keywords_search.forEach((keyword, index) => {
+                            const keywordBtn = document.createElement('a');
+                            keywordBtn.className = 'keyword-btn';
+                            keywordBtn.textContent = keyword;
+
+                            // 設定搜尋結果的第一個連結
+                            if (data.search_results && data.search_results[index]) {
+                                keywordBtn.href = data.search_results[index];
+                            } else {
+                                keywordBtn.href = `https://www.google.com/search?q=什麼是+${encodeURIComponent(keyword)}`;
+                            }
+
+                            keywordBtn.target = '_blank'; // 在新標籤頁開啟
+                            buttonContainer.appendChild(keywordBtn);
+                        });
+
+                        keywordsDiv.appendChild(buttonContainer);
+                        chatMessages.appendChild(keywordsDiv);
+
+                        // 自動滾動到最新消息
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                        submitBtn.className = "tool-btn";
+                    } else {
+                        console.error("未找到 chatMessages 元素！");
+                        submitBtn.className = "tool-btn";
+                    }
+                })
+                .catch(error => {
+                    console.error('錯誤:', error);
+
+                    const chatMessages = document.getElementById('chatMessages');
+                    if (chatMessages) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'chat-message ai';
+                        errorDiv.textContent = '提取過程中發生錯誤，請稍後再試！';
+                        chatMessages.appendChild(errorDiv);
+
+                        // 自動滾動到最新消息
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }
+
+                    submitBtn.className = "tool-btn";
+                });
+        });
+    </script>
+
+    <!-- Toast 訊息 -->
+    <div id="toastMessage"
+        style="display:none; position:fixed; right:40px; bottom:40px; background:#fff; border-radius:12px; padding:5px 30px; font-size:16px; z-index:9999; box-shadow:2px 2px 12px #0006;">
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 - Noty</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/icon.jpg" alt="Noty Logo" class="logo-img">
+        </div>
+    </header>
+
+    <main class="welcome-page">
+        <div class="auth-form">
+            <h2>登入 Noty</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <span class="fas fa-user"></span>
+                    <input type="text" class="form-field" id="username" placeholder="請輸入用戶名" required>
+                </div>
+                <p id="lgusernamehint" class="hintstyle"></p>
+
+                <div class="form-group">
+                    <span class="fas fa-lock"></span>
+                    <input type="password" class="form-field" id="password" placeholder="請輸入密碼" required>
+                </div>
+                <p id="lgpasswordhint" class="hintstyle"></p>
+                <button type="submit" class="auth-button">登入</button>
+            </form>
+            <p class="auth-link">還沒有帳號？<a href="register.html">註冊</a></p>
+        </div>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>

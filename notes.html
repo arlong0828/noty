@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noty - 筆記</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <img src="img/icon.jpg" alt="NT Logo" class="logo-img">
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="user-info">
+            <span id="userEmail"></span>
+            <div class="user-avatar"></div>
+            <div class="user-dropdown">
+                <div class="user-info-details" style="margin-bottom: 8px; font-size: 14px; color: #666;"></div>
+                <button id="logoutBtn">登出</button>
+            </div>
+        </div>
+    </header>
+    <main class="notes-container">
+        <aside class="sidebar collapsed">
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i><span>首頁</span></a></li>
+                    <li><a href="#" id="newNoteBtn"><i class="fas fa-pencil-alt"></i><span>新筆記</span></a></li>
+                    <li><a href="trash.html"><i class="fas fa-trash"></i><span>垃圾桶</span></a></li>
+                </ul>
+            </nav>
+
+        </aside>
+        <div class="main-content">
+            <section class="content">
+                <div class="section recent-section">
+                    <h2>最近 <span class="view-toggle"><i class="fas fa-list"></i> <i class="fas fa-th-large"></i></span>
+                    </h2>
+                    <div id="note-last" class="note-grid">
+                        <div class="note">筆記01</div>
+                        <div class="note">筆記02</div>
+                        <div class="note">筆記03</div>
+                    </div>
+                </div>
+                <div class="section notes-section">
+                    <h2>筆記
+                        <span class="icons-container">
+                            <span id="addNoteBtn" class="add-note"><i class="fas fa-plus"></i></span>
+                            <span class="view-toggle"><i class="fas fa-list"></i> <i class="fas fa-th-large"></i></span>
+                        </span>
+                    </h2>
+                    <div class="note-grid"></div>
+                </div>
+                <div class="section">
+                    <h2>筆記本 <span style="display: flex; align-items: center; gap: 10px;">
+                            <select id="notebookSortSelect" style="font-size:14px; border-radius:6px; padding:2px 8px;margin-right: 10px;">
+                                <option value="type-asc">依分類排序（升）</option>
+                                <option value="type-desc">依分類排序（降）</option>
+                                <option value="created-asc">依建立時間（舊 → 新）</option>
+                                <option value="created-desc">依建立時間（新 → 舊）</option>
+                                <option value="name-asc">依名稱（A → Z）</i></option>
+                                <option value="name-desc">依名稱（Z → A）</i></option>
+                            </select>
+                            <span id="addnotbook" class="add-notebook"><i class="fas fa-plus"></i></span>
+                        </span></h2>
+                    <div class="notebook-grid"></div>
+
+
+
+                </div>
+                <div class="section favorite-section">
+                    <h2>我的最愛 <span class="view-toggle"><i class="fas fa-list"></i> <i
+                                class="fas fa-th-large"></i></span></h2>
+                    <div id="myfavorite-grid" class="favorite-grid">
+                        <div class="favorite-note">最愛筆記01</div>
+                        <div class="favorite-note">最愛筆記02</div>
+                        <div class="favorite-note">最愛筆記03</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="contextMenu" class="context-menu">
+        <ul>
+            <li id="renameNote">更改名稱</li>
+            <li id="deleteNote">刪除筆記</li>
+        </ul>
+    </div>
+
+
+    <!-- 新增筆記本 Modal -->
+    <div id="addNotebookModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div style="display: flex;justify-content: space-around;align-items: flex-start;">
+                <input id="notebookNameInput" type="text" placeholder="筆記本名稱" class="modal-nb-input">
+                <span id="type_name"># 原始</span>
+                <button id="set_TypeBtn" class="set_type"><img src="img/r7foy-q6jmq-001.ico" alt="icon"
+                        title="筆記本類型"></button>
+                <div id="typeSelectMenu" class="type-select-menu"
+                    style="display:none; position:absolute; z-index:10010;"></div>
+            </div>
+            <hr>
+            <div style="text-align:center; margin: 30px 0;">
+                <button id="insert-NoteBtn" class="add-btn">選 擇 筆 記 ＋</button>
+                <div id="noteSelectModal" class="note-select-modal" style="display:none;">
+                    <div class="note-select-list"></div>
+                    <div style="text-align:center; margin-top:10px;">
+                        <button id="noteSelectConfirmBtn" class="confirm-btn">確 認</button>
+                        <button id="noteSelectCancelBtn" class="cancel-btn">取 消</button>
+                    </div>
+                </div>
+                <!-- 顯示已選筆記 -->
+                <div id="selectedNotesContainer" class="selected-notes-container"
+                    style="max-height:80px;overflow-x:auto;display:flex;gap:8px;margin-top:10px;"></div>
+            </div>
+
+            <hr>
+            <div style="text-align:center; margin-top: 15px;">
+                <button id="confirmAddNotebook" class="confirm-btn">確 認</button>
+                <button id="cancelAddNotebook" class="cancel-btn">取 消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 訊息 -->
+    <div id="toastMessage"
+        style="display:none; position:fixed; right:40px; bottom:40px; background:#fff; border-radius:12px; padding:5px 30px; font-size:16px; z-index:9999; box-shadow:2px 2px 12px #0006;">
+
+    </div>
+
+</body>
+<script src="js/notes.js"></script>
+
+</html>

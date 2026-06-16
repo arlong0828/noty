@@ -1,0 +1,48 @@
+/* 分享頁面的輸入框樣式 */
+.share-container .input-container input { 
+    width: 80%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    margin-bottom: 20px;
+}
+
+.share-container .input-container input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.share-container label {
+    font-weight: bold;
+    font-size: 16px;  
+    color: #333;   
+    display: block; 
+    margin-bottom: 20px;  
+}
+/* 分享按鈕樣式 */
+.share-btn {
+    width: 100px; 
+    padding: 12px;
+    background-color: #8650e3;  
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    white-space: nowrap; 
+}
+
+.share-btn:hover {
+    background-color: #333;
+    color: white;             
+    transform: translateY(-2px);
+}

@@ -1,0 +1,2344 @@
+@media (max-width: 768px) {
+    .note-content {
+        width: 95vw;
+        padding: 5vw;
+        font-size: 1rem;
+    }
+}
+
+aside {
+    height: 100%;
+}
+
+aside.no-scroll {
+    overflow: hidden;
+}
+
+.edit-note-container {
+    display: flex;
+    height: calc(100vh - 60px);
+    background-color: #f5f5f5;
+    position: relative;
+}
+
+.edit-note-container.sidebar-collapsed {
+    margin-left: 0;
+
+}
+
+.sidebar {
+    width: 15%;
+    min-width: 200px;
+    max-width: 250px;
+    background-color: #333;
+    color: #fff;
+    transition: transform 0.3s ease;
+    position: fixed;
+    justify-content: flex-start;
+    left: 0;
+    top: 60px;
+    bottom: 0;
+    z-index: 1000;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-250px);
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+
+}
+
+.sidebar li {
+    width: 100%;
+    margin: 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 2px 20px;
+    width: 100%;
+    height: 32px;
+    transition: background-color 0.3s ease;
+    font-size: 13px;
+}
+
+.sidebar a i {
+    font-size: 18px;
+    margin-right: 20px;
+    margin-left: 5px;
+    width: 25px;
+    text-align: center;
+}
+
+.sidebar.collapsed a span {
+    display: none;
+}
+
+.note-content::after {
+    display: none;
+}
+
+#note-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+}
+
+.tag-container {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.tag {
+    background-color: #e0e0e0;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.add-tag-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+}
+
+.tools-scroll {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.tool-section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 6px;
+    margin-bottom: 20px;
+}
+
+.tool-section h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #333;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 5px;
+}
+
+.text-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px;
+    max-width: 100%;
+}
+
+
+.text-tools button,
+.text-style button,
+.text-align button,
+.dropdown button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 33px;
+    height: 33px;
+    padding: 0;
+    margin: 2px;
+    font-size: 16px;
+    line-height: 1em;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    color: #333;
+}
+
+.text-tools button i,
+.text-style button i,
+.text-align button i,
+.dropdown button i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+    align-items: center;
+    margin: 0;
+}
+
+.dropdown button {
+    margin: 2px;
+}
+
+.text-tools button:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.text-tools button:active {
+    background-color: #e0e0e0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+
+.font-settings {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.font-settings select,
+.font-settings input {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.font-settings select:focus,
+.font-settings input[type="number"]:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+.font-settings input[type="color"] {
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.color-size {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.color-size input[type="color"] {
+    width: 30%;
+}
+
+.color-size select {
+    width: 70%;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease-in-out;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tool-btn:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.tool-btn:active {
+    background-color: #e0e0e0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+
+.tool-btn i {
+    margin-right: 10px;
+    font-size: 18px;
+    width: 20px;
+    /* 設置固定寬度 */
+    text-align: center;
+    /* 圖標居中 */
+}
+
+.tool-btn span {
+    flex-grow: 1;
+    /* 讓文字佔據剩餘空間 */
+}
+
+/* 自定义滚动条样式 */
+.tools-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tools-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.tools-scroll::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.tools-scroll::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.tools-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative;
+}
+
+.search-btn,
+.share-btn,
+.favorite-btn,
+.download-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    padding: 5px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.search-btn:hover,
+.share-btn:hover,
+.download-btn:hover {
+    color: #4a90e2;
+    background-color: rgba(74, 144, 226, 0.1);
+}
+
+.favorite-btn:hover {
+    color: #ff4081;
+    background-color: rgba(255, 64, 129, 0.1);
+}
+
+.favorite-btn.active {
+    color: #ff4081;
+}
+
+.favorite-btn {
+    margin-right: 0;
+}
+
+
+.shape-options {
+    position: absolute;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 220px;
+    /* 只修改寬度 */
+}
+
+.shape-options select,
+.shape-options input,
+.shape-options button {
+    margin: 5px 0;
+    padding: 5px;
+}
+
+.editable-shape {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+}
+
+.shape-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* 在文件末尾添加以下樣式 */
+
+.search-bar {
+    display: none;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 10px;
+    position: absolute;
+    /* 改為絕對定位 */
+    left: 10px;
+    /* 與工具欄左邊緣對齊 */
+    right: 140px;
+    /* 調整右側空間以適應新增的下載按鈕 */
+    top: 50%;
+    /* 垂直居中 */
+    transform: translateY(-50%);
+    /* 確保完全垂直居中 */
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 5px;
+    width: calc(100% - 30px);
+    /* 減去關閉按鈕的寬度 */
+}
+
+.search-bar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #999;
+    padding: 0 5px;
+}
+
+.search-highlight {
+    background-color: #ffeb3b;
+    padding: 2px;
+    border-radius: 2px;
+    margin: 0 1px;
+    color: #000;
+    display: inline;
+    position: relative;
+    pointer-events: none;
+    /* 防止高亮區域影響文字編輯 */
+}
+
+.search-highlight::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: auto;
+    /* 恢復點擊事件 */
+}
+
+.drawing-options button {
+    margin: 5px;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.drawing-options button:hover {
+    background-color: #e0e0e0;
+}
+
+#searchWebBtn {
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#searchWebBtn:hover {
+    background-color: #e0e0e0;
+}
+
+#searchBar {
+    display: flex;
+    align-items: center;
+}
+
+#searchInput {
+    border-radius: 5px 0 0 5px;
+}
+
+/* 文書工具按鈕的通用樣式 */
+.text-tools button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 文書工具圖的樣式 */
+.text-tools button i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* 上標和下標按鈕的特殊樣式保持不變 */
+#superscriptBtn i,
+#subscriptBtn i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    position: relative;
+    top: 0;
+    left: 0;
+}
+
+.text-align,
+.text-style {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 每排最多 4 個 */
+    gap: 5px;
+}
+
+.text-align button,
+.text-style button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 8px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* 文書工具按鈕點擊後的樣式 */
+.text-tools button[data-active="true"],
+.tool-section button[data-active="true"] {
+    background-color: #8650e3 !important;
+    color: white !important;
+    border-color: #8650e3 !important;
+    transition: all 0.3s ease;
+}
+
+/* 確保圖標也變成白色 */
+.text-tools button[data-active="true"] i,
+.tool-section button[data-active="true"] i {
+    color: white !important;
+}
+
+/* 按鈕的基本過渡效果 */
+.text-tools button,
+.tool-section button {
+    transition: all 0.3s ease;
+}
+
+/* 按鈕的懸停效果 */
+.text-tools button:hover,
+.tool-section button:hover {
+    background-color: #f0f0f0;
+}
+
+/* 文書工具和 Tools 按鈕基本樣式 */
+.text-tools button,
+.tool-section button {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 文書工具和 Tools 按鈕被選後的樣式 */
+.text-tools button.active,
+.tool-section button.active {
+    background-color: #8650e3 !important;
+    color: white !important;
+    border-color: #8650e3 !important;
+    transition: all 0.3s ease;
+}
+
+/* 確保按鈕內的圖也變色 */
+.text-tools button.active i,
+.tool-section button.active i {
+    color: white !important;
+}
+
+/* 編輯區樣式 */
+.note-content {
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    word-wrap: break-word;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    border: none;
+    border-radius: 4px;
+
+    width: 50vw;
+    max-width: 1000px;
+    min-width: 300px;
+    padding: 5vw 6vw;
+}
+
+/* 標題輸入框樣式 */
+.note-title input {
+    width: 100%;
+    padding: 10px 0;
+    /* 減少上下內邊距 */
+    font-size: 18px;
+    /* 將字體大小改為 18px */
+    border: none;
+    outline: none;
+    margin-bottom: 20px;
+    font-weight: 500;
+    color: #333;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 編輯器樣式 */
+#editor {
+    width: 100%;
+    min-height: calc(100vh - 250px);
+    color: #333;
+    font-size: 16px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+#editor {
+
+    white-space: pre-line;
+}
+
+/* 編輯器內的段落樣式 */
+#editor p {
+    margin-bottom: 1em;
+    line-height: 1;
+}
+
+/* 編輯器內的標題樣式 */
+#editor h1 {
+    font-size: 28px;
+    margin: 1.5em 0 0.8em;
+    color: #2c2c2c;
+}
+
+#editor h2 {
+    font-size: 24px;
+    margin: 1.3em 0 0.7em;
+    color: #2c2c2c;
+}
+
+#editor h3 {
+    font-size: 20px;
+    margin: 1.2em 0 0.6em;
+    color: #2c2c2c;
+}
+
+/* 編輯器內的列表樣式 */
+#editor ul,
+#editor ol {
+    margin: 1em 0;
+    padding-left: 2em;
+}
+
+#editor li {
+    margin-bottom: 0.5em;
+}
+
+#editor a {
+    color: #0062ff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#editor a:hover {
+    color: #0062ff;
+}
+
+/* 添加頁面效果 */
+.note-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), transparent);
+}
+
+/* 自定義選中文本的樣式 */
+#editor::selection {
+    background-color: #b3d4fc;
+    color: #000;
+}
+
+#editor::-moz-selection {
+    background-color: #b3d4fc;
+    color: #000;
+}
+
+/* 添加滾動條樣式 */
+.note-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.note-content::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+.note-content::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 4px;
+}
+
+.note-content::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}
+
+/* 添加或修改以下樣式 */
+.sidebar a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 懸停 */
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Insert 工具區域的樣式 */
+.insert-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px 0;
+}
+
+.insert-tools button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 2px;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    color: #333;
+}
+
+.insert-tools button:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.insert-tools button:active {
+    background-color: #e0e0e0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+
+.insert-tools .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+
+/* 對話框容器樣式 */
+.chat-container {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* 對話消息樣式 */
+.chat-message {
+    margin: 10px 0;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+    word-wrap: break-word;
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/*對話框樣式 */
+.chat-message.ai {
+    background-color: #00BF00;
+    color: white;
+    margin-left: auto;
+    border-radius: 15px 15px 0 15px;
+}
+
+/* 添加動畫效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滾動條樣式 */
+.chat-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 打字動畫效果 */
+.typing-indicator {
+    padding: 15px;
+    background-color: #e6e6e6;
+    border-radius: 15px;
+    margin: 10px 0;
+    display: inline-block;
+}
+
+.typing-indicator span {
+    height: 8px;
+    width: 8px;
+    background-color: #93959f;
+    display: inline-block;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typing 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* 文字樣式下拉選單 */
+.text-styles {
+    min-width: 180px;
+}
+
+.text-style-option {
+    padding: 8px 12px;
+    transition: background-color 0.2s ease;
+}
+
+/* 大小寫轉換按鈕樣式 */
+#caseToggleBtn {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+}
+
+#caseToggleBtn i {
+    font-size: 12px;
+    margin-right: 2px;
+}
+
+/* 文字效果下拉選單樣式 */
+.text-effects {
+    min-width: 150px;
+    padding: 5px 0;
+}
+
+.text-effect-option {
+    padding: 8px 12px;
+    transition: background-color 0.2s ease;
+}
+
+/* 文字效果預覽樣式 */
+.text-effect-option[data-effect="outline"] {
+    -webkit-text-stroke: 1px #000;
+    color: white;
+}
+
+.text-effect-option[data-effect="shadow"] {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-effect-option[data-effect="reflection"] {
+    background: linear-gradient(to bottom, #000 50%, rgba(0, 0, 0, 0.3) 50%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-effect-option[data-effect="glow"] {
+    text-shadow: 0 0 10px #8650e3,
+        0 0 20px #8650e3,
+        0 0 30px #8650e3;
+}
+
+/* 圖片容器樣式 */
+.image-container {
+    display: inline-block;
+    position: relative;
+    margin: 5px;
+}
+
+.image-container img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.image-container:hover .resize-handle {
+    opacity: 1;
+}
+
+.userInput {
+    pointer-events: auto;
+    z-index: 10;
+}
+
+/* 段落工具區塊樣式 */
+.paragraph-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 對齊工具和縮排行距工具的容器 */
+.text-align,
+.indent-line-tools {
+    display: flex;
+    gap: 5px;
+}
+
+/* 確保兩行工具都左對齊 */
+.text-align,
+.indent-line-tools {
+    justify-content: flex-start;
+}
+
+/* 段落工具按鈕樣式 */
+.paragraph-tools button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 2px;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    color: #333;
+}
+
+/* 段落工具按鈕懸停果 */
+.paragraph-tools button:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+/* 段落工具按鈕選中狀態 */
+.paragraph-tools button:active {
+    background-color: #8650e3;
+    color: white;
+    border-color: #8650e3;
+}
+
+/* 確保圖標在按鈕中居中 */
+.paragraph-tools button i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* 下拉選單樣式 */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+
+/* 確保下拉選單在按鈕上方 */
+.text-styles {
+    margin-top: 5px;
+}
+
+/* Header 樣式 */
+header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    background-color: #333;
+    /* 改為黑色背景 */
+    border-bottom: 1px solid #000;
+    /* 改為黑色邊框 */
+    color: #fff;
+    /* 文字改為白色 */
+}
+
+/* Logo 圖片樣式 */
+.logo-img {
+    height: 40px;
+}
+
+/* Menu 切換按鈕樣式 */
+.menu-toggle {
+
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    color: #fff;
+
+}
+
+.menu-toggle:hover {
+    color: #8650e3;
+}
+
+
+/* 使用者訊息樣式 */
+.user-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+}
+
+/* 登出按鈕樣式 */
+#logoutBtn {
+    width: 70px;
+    padding: 10px;
+    background-color: #7fa8d7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 40px;
+}
+
+#logoutBtn:hover {
+    color: #8650e3;
+}
+
+/* 主分隔線樣式 */
+.sidebar-divider {
+    margin: 10px 0;
+    border: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+/* 小分隔線樣式 */
+.sidebar-ins-divider {
+    margin: 5px 0 5px;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+/* 小分隔線樣式2 */
+.sidebar-ins2-divider {
+    margin: 5px 0 5px;
+    border: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+/* 檔案區域標題樣式 */
+.files-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+.files-header span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 14px;
+    flex: 1;
+    padding-right: 10px;
+
+}
+
+/* 添加按鈕樣式 */
+.add-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin-right: 12px;
+}
+
+.add-btn:hover {
+    opacity: 1;
+}
+
+/* 筆記本的添加按鈕樣式 */
+.notebook-header .add-btn {
+    margin-right: 15px;
+    margin-left: 0;
+}
+
+/* 筆記本列表樣式 */
+.notebooks-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* 筆記本樣式 */
+.notebook {
+    width: 100%;
+    background-color: transparent;
+    padding: 2px 15px;
+}
+
+/* 筆記本標題樣式 */
+.notebook-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notebook-header:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.notebook-header span {
+    display: inline-block;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+    font-size: 15px;
+    max-width: 90px;
+    /* 限制最大寬度 */
+    white-space: nowrap;
+    /* 不換行 */
+    overflow: hidden;
+    /* 隱藏超出範圍的部分 */
+    text-overflow: ellipsis;
+    /* 顯示省略號 */
+    padding-left: 5px;
+    /* 在檔名與圖示之間添加間距 */
+}
+
+.notebook-header i {
+    margin-right: 5px;
+}
+
+
+/* 筆記本內頁列表樣式 */
+.notebook-pages {
+    padding: 0 20;
+    margin: 0;
+    width: 100%;
+    display: flex;
+
+}
+
+.notebook.expanded .notebook-pages {
+    display: block;
+}
+
+.page-item {
+    min-width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 5px 2px 40px;
+    background-color: transparent;
+    height: 28px;
+    font-size: 14px;
+}
+
+/* 標題區域 */
+.page-item span {
+    flex-grow: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+    opacity: 0.7;
+}
+
+.page-item i {
+    margin-right: 5px;
+}
+
+/* 圖示區域 */
+.page-actions {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+}
+
+.page-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.page-item:hover span {
+    opacity: 1;
+}
+
+
+/* 筆記本操作按鈕容器 */
+.notebook-actions {
+    position: static;
+    right: 5px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+
+/* 更多選項按鈕 */
+/* 筆記本的更多選項按鈕 */
+.more-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin: 0 12px;
+    border-radius: 0px;
+}
+
+/* 內頁的更多選項按鈕 */
+.more-btn2 {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin-right: 30px;
+
+}
+
+.more-btn:hover {
+    background-color: #222 !important;
+    color: #fff;
+    opacity: 1;
+    transition: background 0.18s;
+}
+
+/* 更多選項選單 */
+.more-menu {
+    position: absolute;
+    left: 100%;
+    /* 改 left: 100% 讓選單出現在側邊 */
+    top: 0;
+    /* 對齊頂部 */
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+
+}
+
+.more-menu.show {
+    display: block;
+}
+
+/* 選單項目 */
+.menu-item {
+    padding: 8px 16px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+    border: 0;
+    font-weight: 500;
+}
+
+
+.menu-item:hover {
+    border-radius: 0;
+    background: #e0e0e0;
+}
+
+/* 筆記本選擇器 */
+.notebook-selector {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    z-index: 1100;
+    min-width: 300px;
+}
+
+.selector-header {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+
+.selector-content {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.selector-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+}
+
+.selector-item:hover {
+    background-color: #f5f5f5;
+}
+
+/* 尋欄容器樣式 */
+.search-container {
+    display: flex;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid #eee;
+    gap: 3px;
+}
+
+/* 搜尋輸入框樣式 */
+.search-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    width: 80%;
+}
+
+/* 搜尋按鈕樣式 */
+.search-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: 1px;
+}
+
+.search-btn:hover {
+    color: #333;
+}
+
+/* 工具按鈕區樣式 */
+.tools-header {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+
+}
+
+/* 工具面板基本樣式 */
+.tools-panel {
+    width: 15vw;
+    min-width: 220px;
+    max-width: 300px;
+    flex-shrink: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: overlay;
+    background-color: #fff;
+    padding: 10px;
+    position: absolute;
+    right: 5px;
+    transition: transform 0.3s ease;
+    border: 1px solid #e0e0e0;
+    margin-top: 9px;
+}
+
+.tools-panel ::-webkit-scrollbar {
+    width: 3px;
+}
+
+/* 收起筆記本按鈕樣式 */
+.s_notebook {
+    right: 130px;
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    background: #333;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    z-index: 1001;
+    /* 確保在最上層 */
+}
+
+/* 收起狀態 */
+.s_notebook.collapsed {
+    transform: translateY(calc(-100% - 30px));
+    /* 完全移出視圖 */
+}
+
+.s_notebook.collapsed+.tools-toggle {
+    right: 0;
+    /* 收起時調整位置 */
+}
+
+.s_notebook i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.s_notebook.collapsed .s_notebook i {
+    transform: rotate(180deg);
+}
+
+.s_notebook:hover {
+    background-color: #222 !important;
+    color: #fff;
+    opacity: 1;
+    transition: background 0.18s;
+}
+
+/* 筆記本按鈕樣式尾巴 */
+
+.nb_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 8px;
+}
+
+
+.input_note_name {
+    padding-left: 8px;
+    height: 28px;
+    font-size: 14px;
+    background-color: #333;
+    border: 0;
+    color: #ddd;
+}
+
+.nb_bottom {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sidebar-canter-divider {
+    /* margin-top: 10px; */
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    height: 35px;
+    left: 50%;
+    position: absolute;
+}
+
+/* 添加Notebook按鈕樣式 */
+.nb_add-btn {
+    background-color: #333;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin: 0 12px;
+    border-radius: 0px;
+}
+
+.nb_add-btn:hover {
+    background-color: #222 !important;
+    color: #fff;
+    opacity: 1;
+    transition: background 0.18s;
+}
+
+
+
+/* 收起按鈕樣式 */
+.tools-toggle {
+    right: 130px;
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    background: #333;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    z-index: 1001;
+    /* 確保在最上層 */
+}
+
+/* 收起狀態 */
+.tools-panel.collapsed {
+    transform: translateY(calc(-100% - 30px));
+    /* 完全移出視圖 */
+}
+
+.tools-panel.collapsed+.tools-toggle {
+    right: 0;
+    /* 收起時調整位置 */
+}
+
+.tools-toggle i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.tools-panel.collapsed .tools-toggle i {
+    transform: rotate(180deg);
+}
+
+/* 搜尋高亮樣式 */
+.search-highlight {
+    background-color: #ffeb3b;
+    padding: 2px;
+    border-radius: 2px;
+    margin: 0 1px;
+    color: #000;
+    display: inline;
+    position: relative;
+    pointer-events: none;
+    /* 防止高亮區域影響文字編輯 */
+}
+
+/* 搜尋結果計數樣式 */
+.search-count {
+    font-size: 12px;
+    color: #666;
+    margin-left: 8px;
+}
+
+/* 分頁按鈕區域 */
+.tools-tabs {
+    display: flex;
+    padding: 8px 12px;
+    gap: 16px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+/* 分頁按鈕基本樣式 */
+.tab-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: #fff;
+    color: #666;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.tab-btn i {
+    font-size: 18px;
+    line-height: 0;
+}
+
+
+/* 只顯示圖示 */
+.tab-btn span {
+    display: none;
+}
+
+.tab-btn i {
+    font-size: 16px;
+}
+
+/* 提示文字樣式 */
+.tab-btn::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 1000;
+}
+
+/* 懸停時顯示提示文字 */
+.tab-btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: -25px;
+}
+
+/* 分頁按鈕懸停效果 */
+.tab-btn:hover {
+    background: #f8f8ff;
+    border-color: #7768ff;
+    color: #7768ff;
+}
+
+/* 活動狀態樣式 */
+.tab-btn.active {
+    background: #7768ff;
+    color: #fff;
+    border-color: #7768ff;
+    box-shadow: 0 2px 4px rgba(119, 104, 255, 0.2);
+}
+
+/* 分頁內容區域 */
+.tab-content {
+    flex: 1;
+    height: 100%;
+    background: #fff;
+}
+
+
+.tab-pane {
+    display: none;
+    padding: 10px 0px 0px 10px;
+    animation: fadeIn 0.2s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* 平滑的淡入動畫 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 檔案列表樣式 */
+.file-list {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.file-list h3 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.file-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.file-item:hover {
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border-color: #7768ff;
+}
+
+.file-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(119, 104, 255, 0.1);
+    border-radius: 8px;
+    margin-right: 16px;
+}
+
+.file-icon i {
+    font-size: 20px;
+    color: #7768ff;
+}
+
+.file-details {
+    flex: 1;
+}
+
+.file-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 4px;
+    max-width: 200px;
+    /* Set a fixed width to contain the text */
+    white-space: nowrap;
+    /* Prevents text wrapping */
+    overflow: hidden;
+    /* Hides text that overflows */
+    text-overflow: ellipsis;
+    /* Adds "..." at the end of truncated text */
+}
+
+
+.file-info {
+    display: flex;
+    gap: 16px;
+    color: #666;
+    font-size: 13px;
+}
+
+.file-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.file-info i {
+    font-size: 14px;
+    color: #7768ff;
+}
+
+.download-btn {
+    background: #7768ff;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    background: #6557f5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(119, 104, 255, 0.2);
+}
+
+.download-btn i {
+    font-size: 14px;
+}
+
+/* 編輯區域 */
+#inputSection {
+    display: flex;
+    /* 使用 Flexbox 使元素排成一行 */
+    align-items: center;
+    /* 垂直居中對齊 */
+    margin-top: 20px;
+}
+
+/* 美化輸入框 */
+#userInput {
+    width: 80%;
+    padding: 10px;
+    margin-right: 10px;
+    /* 輸入框和按鈕之間的間距 */
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 輸入框聚焦效果 */
+#userInput:focus {
+    outline: none;
+    border-color: #8650e3;
+    box-shadow: 0 0 8px rgba(83, 76, 222, 0.5);
+}
+
+/* 美化送出按鈕 */
+button {
+    background-color: #8650e3;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* 儲存按鈕 */
+.noteContent {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    /* 只顯示圖示時的大小 */
+    height: 40px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.noteContent .save-text {
+    position: absolute;
+    left: 100%;
+    white-space: nowrap;
+    background: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    margin-left: 8px;
+}
+
+.noteContent:hover {
+
+    padding: 5px 10px;
+    background: #8650e3;
+    border-radius: 5px;
+}
+
+.noteContent:hover .save-text {
+    opacity: 1;
+}
+
+
+/* 添加下拉菜單樣式 */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1
+}
+
+
+.text-formatting-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding: 10px 0;
+}
+
+.text-formatting-tools button {
+    flex: 0 0 auto;
+    margin: 2px;
+}
+
+.container,
+.content {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+#font-size-selector {
+    max-width: 100px;
+    margin: 2px;
+}
+
+/* 關鍵字 */
+.keywords-container {
+    background-color: #1E1E1E;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+}
+
+/* 關鍵字按鈕容器 */
+.keyword-buttons {
+    display: flex;
+    flex-direction: column;
+    /* 讓按鈕縱向排列 */
+    align-items: flex-start;
+    /* 確保靠左對齊 */
+    gap: 8px;
+    /* 按鈕之間的間距 */
+    padding: 10px;
+    width: 100%;
+}
+
+.keyword-btn {
+    background-color: #fff;
+    color: black;
+    border: 1px solid #ccc;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    pointer-events: auto !important;
+}
+
+.keyword-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.keywords-container {
+    text-align: left;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 照片 */
+.image-container {
+    position: relative;
+    display: inline-block;
+    margin: 10px;
+    cursor: move;
+}
+
+.resize-handle {
+    width: 10px;
+    height: 10px;
+    background-color: #0078d7;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    cursor: se-resize;
+}
+
+/* 螢光筆 */
+.highlight {
+    background-color: yellow;
+    color: black;
+}
+
+
+.nb_pick_Panel {
+    display: none;
+    width: 15%;
+    min-width: 200px;
+    max-width: 250px;
+    height: 50%;
+    max-height: 500px;
+    background-color: #464545;
+    align-items: center;
+    z-index: 2000;
+    position: fixed;
+    top: 190px;
+    left: 0;
+    padding-top: 10px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0px 6px 6px rgb(34, 34, 34);
+}
+
+#notebookList {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0px 10px;
+    box-sizing: border-box;
+    color: #f0f0f0;
+}
+
+#notebookList::-webkit-scrollbar{
+    width: 5px;
+    height: 0px;
+}
+
+.nb_ninput_Panel {
+    width: 65%;
+    height: 20px;
+    margin-left: 20px;
+    border: 0;
+    background-color: #464545;
+    color: #f0f0f0;
+    padding-left: 8px;
+}
+
+.nb_addbtn_Panel {
+    position: absolute;
+    border-radius: 0;
+    top: 2%;
+    right: 4%;
+    width: 25px;
+    height: 25px;
+    background-color: #464545;
+    padding: 0;
+}
+
+.nb_addbtn_Panel:hover {
+    background-color: #333;
+
+}
+
+.pick_allnb_list {
+    font-size: 14px;
+    padding: 5px 0px 5px 20px;
+    background-color: #464545;
+    transition: background-color 0.2s ease;
+}
+
+.pick_allnb_list:hover {
+    background-color: #333;
+}
+
+.note-item {
+    font-size: 14px;
+    margin: 2px 0;
+    color: #ffffff; /* 確保白字 */
+}
+
+.note-item:hover {
+    background-color: #1d1d1d;
+
+}
+
+/* 新增圖表 CSS */
+.chart-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+#chartDropdownMenu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    width: 120px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 4px 0;
+    z-index: 1000;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+.hidden {
+    display: none;
+}
+
+.chart-container {
+    border: 1px dashed #4a90e2;
+    border-radius: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 600px;
+    margin: 10px 0;
+    display: inline-block;
+    position: relative;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
+.btnshadow:hover {
+    filter: brightness(0.85);
+    transition: filter 0.2s ease;
+}
+
+.note-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.note-setting-btn {
+    border-radius: 1;
+    margin-left: 8px;
+    background-color: #333;
+    height: 24px;
+    width: 24px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-setting-btn:hover {
+    background-color: #1d1d1d;
+    color: white;
+}
+
+.note-setting-menu {
+    position: absolute;
+    z-index: 99999;
+    background: #fff;
+    border: 1px solid #ccc;
+    min-width: 120px;
+    display: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+.editor-notes-list {
+    padding-bottom: 5px;
+    padding-top: 5px;
+    flex-shrink: 0;
+    max-height: 70%;
+    overflow-x: hidden;
+    overflow-y: overlay;
+    position: absolute;
+    width: -webkit-fill-available;
+    transition: transform 0.3s ease;
+    margin-top: 4px;
+}
+
+.editor-notes-list::-webkit-scrollbar {
+    width: 8px;
+    height: 0px;
+}
+
+.editor-notes-list::-webkit-scrollbar-track {
+    background: #686868;
+    border-radius: 4px;
+}
+
+.editor-notes-list::-webkit-scrollbar-thumb {
+    background: #131313;
+    border-radius: 4px;
+}
+
+.editor-notes-list::-webkit-scrollbar-thumb:hover {
+    background: #292929;
+}
+
+.notebook-selector-w {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    z-index: 1000;
+    height: 200px;
+    overflow-x: hidden;
+    overflow-y: hidden ;
+    width: 150px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.selector-header {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.selector-c {
+    max-height: 150px;
+    overflow-x: hidden ;
+    overflow-y: auto;
+}
+
+.selector-item {
+    color: #000;
+    cursor: "pointer";
+    margin-bottom:  5px;
+    padding: 5px;
+    width: 180px;
+    height: 20px;
+}
+
+.selector-item:hover {
+    background-color: #f0f0f0;
+}
+
+.nb-menu {
+    position: absolute;
+    z-index: 99999;
+    background: #fff;
+    border: 1px solid #ccc;
+    min-width: 120px;
+    display: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.nb-menu.show {
+    display: block;
+}
