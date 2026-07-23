@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noty - 筆記</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20260723">
     <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
-    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="css/notes.css?v=20260723-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 </head>
 
@@ -63,8 +63,8 @@
                     <div class="note-grid"></div>
                 </div>
                 <div class="section">
-                    <h2>筆記本 <span style="display: flex; align-items: center; gap: 10px;">
-                            <select id="notebookSortSelect" style="font-size:14px; border-radius:6px; padding:2px 8px;margin-right: 10px;">
+                    <h2 class="notebook-heading">筆記本 <span class="notebook-heading-actions">
+                            <select id="notebookSortSelect">
                                 <option value="type-asc">依分類排序（升）</option>
                                 <option value="type-desc">依分類排序（降）</option>
                                 <option value="created-asc">依建立時間（舊 → 新）</option>
@@ -73,7 +73,8 @@
                                 <option value="name-desc">依名稱（Z → A）</i></option>
                             </select>
                             <span id="addnotbook" class="add-notebook"><i class="fas fa-plus"></i></span>
-                        </span></h2>
+                        </span>
+                    </h2>
                     <div class="notebook-grid"></div>
 
 
@@ -140,7 +141,7 @@
 
     </div>
 
+    <script src="js/notes.js?v=20260723"></script>
 </body>
-<script src="js/notes.js"></script>
 
 </html>
