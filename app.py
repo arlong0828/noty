@@ -42,6 +42,35 @@ nlp = spacy.load("en_core_web_sm")
 app = Flask(__name__)
 CORS(app)
 
+CHAT_API_URL = os.getenv(
+    "CHAT_API_URL",
+    "http://140.133.74.247:1234/v1/chat/completions"
+)
+
+def build_fallback_note(payload):
+    messages = payload.get("messages") or []
+    prompt = next(
+        (str(item.get("content", "")).strip() for item in reversed(messages)
+         if item.get("role") == "user" and item.get("content")),
+        "未命名主題"
+    )
+    prompt = prompt[:500]
+    return {
+        "choices": [{
+            "message": {
+                "role": "assistant",
+                "content": (
+                    f"主題：{prompt}\n"
+                    "重點整理：\n"
+                    f"• 核心內容：{prompt}\n"
+                    "• 補充說明：可在此加入細節、資料與例子。\n"
+                    "• 後續行動：整理下一步或待辦事項。"
+                )
+            }
+        }],
+        "fallback": True
+    }
+
 # 設置請求頭
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
@@ -124,7 +153,8 @@ def extract_keywords_with_jieba_tfidf(text, top_n_search=4, top_n_chart=6):
     segmented_text = " ".join(filtered_words)
 
     # 使用 TF-IDF 計算關鍵字
-    vectorizer = TfidfVectorizer(min_df=1, max_df=0.9)
+    # 每次只分析一份筆記；max_df 必須為 1.0，否則單一文件必定觸發例外。
+    vectorizer = TfidfVectorizer(min_df=1, max_df=1.0)
     try:
         tfidf_matrix = vectorizer.fit_transform([segmented_text])
         feature_names = vectorizer.get_feature_names_out()
@@ -189,19 +219,12 @@ def generate_bar_chart(word_freqs):
     return f"data:image/png;base64,{chart_url}"
 
 def search_keywords(keywords, site_config):
-    search_results = []
-    for keyword in keywords:
-        query = quote(keyword)
-        url = site_config["url_template"].format(query)
-        try:
-            response = requests.get(url, headers=headers)
-            response.raise_for_status()
-            result = site_config["parse_function"](response.text)
-            search_results.append((url, result))
-        except requests.exceptions.RequestException as e:
-            print(f"Error accessing {url}: {e}")
-            search_results.append((url, f"Error accessing {url}"))
-    return search_results
+    # 前端只需要搜尋網址，不需要先由伺服器抓取搜尋頁面。
+    # 省略預抓可避免 Medium 的 403，也能大幅縮短回應時間。
+    return [
+        (site_config["url_template"].format(quote(keyword)), site_config["name"])
+        for keyword in keywords
+    ]
 
 def search_keywords_random(keywords):
     search_results = []
@@ -218,12 +241,17 @@ def index():
 
 @app.route('/api', methods=['POST'])
 def api():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     content = data.get('content', '')
 
     # 解析 HTML 內容
     soup = BeautifulSoup(content, "html.parser")
-    text = soup.get_text()
+    text = soup.get_text(" ", strip=True)
+    if not text:
+        return jsonify({
+            "status": "error",
+            "message": "請先輸入一些筆記內容，再搜尋相關資訊。"
+        }), 400
 
     # 提取關鍵字
     keywords_search, keywords_chart, word_freqs_chart = extract_keywords_with_jieba_tfidf(text, top_n_search=4, top_n_chart=6)
@@ -247,6 +275,26 @@ def api():
         "chart_url": chart_url,
         "search_results": search_results
     })
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    """由伺服器轉送生成筆記請求，避免瀏覽器的 HTTPS mixed-content 限制。"""
+    payload = request.get_json(silent=True) or {}
+    if not payload.get("messages"):
+        return jsonify({"status": "error", "message": "缺少生成內容"}), 400
+
+    try:
+        response = requests.post(CHAT_API_URL, json=payload, timeout=(4, 12))
+        response.raise_for_status()
+        return jsonify(response.json())
+    except requests.exceptions.Timeout:
+        app.logger.warning("Chat API timed out; using local fallback")
+        return jsonify(build_fallback_note(payload))
+    except requests.exceptions.RequestException as exc:
+        app.logger.error("Chat API request failed: %s", exc)
+        return jsonify(build_fallback_note(payload))
+    except ValueError:
+        return jsonify({"status": "error", "message": "生成服務回傳格式錯誤"}), 502
 
 if __name__ == '__main__':
     debug = os.getenv('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')

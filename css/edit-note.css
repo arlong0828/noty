@@ -2342,3 +2342,147 @@ button {
 .nb-menu.show {
     display: block;
 }
+
+/* 手機編輯器 */
+@media (max-width: 768px) {
+    body {
+        height: 100dvh;
+    }
+
+    header {
+        min-height: 60px;
+        height: 60px;
+        padding: 8px 10px;
+        gap: 6px;
+        box-sizing: border-box;
+    }
+
+    header .logo,
+    header .logo-img {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    header .menu-toggle,
+    header .noteContent {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        flex: 0 0 36px;
+    }
+
+    .input_note_name {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+
+    header .user-info {
+        display: none;
+    }
+
+    .edit-note-container {
+        height: calc(100dvh - 60px);
+        min-height: 0;
+    }
+
+    .sidebar {
+        top: 60px;
+        width: min(82vw, 280px);
+        max-width: none;
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+
+    .note-content {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: 20px 16px 90px;
+        transform: none;
+        box-sizing: border-box;
+        border-radius: 0;
+    }
+
+    #editor {
+        min-height: calc(100dvh - 170px);
+    }
+
+    .tools-panel {
+        position: fixed;
+        z-index: 1400;
+        top: 60px;
+        right: 0;
+        bottom: 0;
+        width: min(92vw, 360px);
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+        transform: translateX(0);
+    }
+
+    .tools-panel.collapsed {
+        transform: translateX(110%);
+    }
+
+    .tools-toggle {
+        position: static;
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        flex: 0 0 36px;
+        border-radius: 6px;
+        z-index: 1500;
+    }
+
+    .tools-scroll {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .chat-container {
+        max-height: none;
+        min-height: 90px;
+    }
+
+    .chat-message {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #floatingInputSection {
+        z-index: 3000 !important;
+        width: calc(100vw - 28px) !important;
+        max-width: 420px;
+        flex-wrap: wrap;
+        padding: 16px !important;
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    #floatingInputSection #userInput {
+        flex: 1 1 100% !important;
+        min-width: 0;
+        height: 42px;
+        box-sizing: border-box;
+    }
+
+    #floatingInputSection button {
+        flex: 1;
+        min-height: 42px;
+    }
+
+    #floatingInputSection .generate-note-cancel {
+        background: #666;
+    }
+}

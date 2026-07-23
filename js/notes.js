@@ -832,35 +832,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("addNoteBtn").addEventListener("click", async () => {
         const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-
-        const res = await fetch("api/create-note.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ u_mail: currentUser.u_mail })
-        });
-
-        const data = await res.json();
-        if (data.status === "success") {
-            window.location.href = `edit-note.html?note=${data.note_id}`;
-        } else {
-            await showDialog("新增筆記失敗：" + (data.message || ''));
+        try {
+            const res = await fetch("api/create-note.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ u_mail: currentUser.u_mail })
+            });
+            const data = await res.json();
+            if (res.ok && data.status === "success") {
+                window.location.href = `edit-note.html?note=${encodeURIComponent(data.note_id)}`;
+            } else {
+                await showDialog("新增筆記失敗：" + (data.message || '請稍後再試'));
+            }
+        } catch (error) {
+            console.error('建立筆記失敗', error);
+            await showDialog("新增筆記失敗，請檢查網路後再試");
         }
     });
 
-    document.getElementById("newNoteBtn").addEventListener("click", async () => {
+    document.getElementById("newNoteBtn").addEventListener("click", async (event) => {
+        event.preventDefault();
         const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-
-        const res = await fetch("api/create-note.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ u_mail: currentUser.u_mail })
-        });
-
-        const data = await res.json();
-        if (data.status === "success") {
-            window.location.href = `edit-note.html?note=${data.note_id}`;
-        } else {
-            await showDialog("建立筆記失敗：" + (data.message || ''));
+        try {
+            const res = await fetch("api/create-note.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ u_mail: currentUser.u_mail })
+            });
+            const data = await res.json();
+            if (res.ok && data.status === "success") {
+                window.location.href = `edit-note.html?note=${encodeURIComponent(data.note_id)}`;
+            } else {
+                await showDialog("建立筆記失敗：" + (data.message || '請稍後再試'));
+            }
+        } catch (error) {
+            console.error('建立筆記失敗', error);
+            await showDialog("建立筆記失敗，請檢查網路後再試");
         }
     });
 
@@ -1071,8 +1078,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    loadNotesFromAPI();
-
     const trashLink = document.querySelector('.sidebar a[href="trash.html"]');
     trashLink.addEventListener('click', (e) => {
         console.log('跳轉到垃圾桶頁面');
@@ -1189,9 +1194,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('noteSelectModal').style.display = 'none';
     };
 
-
-
-    loadNotesFromAPI();
 });
 
 function renderSelectedNotes() {

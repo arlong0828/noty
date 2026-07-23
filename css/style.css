@@ -154,6 +154,59 @@ p {
 }
 
 @media (max-width: 768px) {
+    body.home-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .home-page header {
+        position: sticky;
+        padding: 10px 12px;
+    }
+
+    .home-page .logo-img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .home-page .nav-btn {
+        padding: 9px 14px;
+        margin-left: 6px;
+        font-size: 14px;
+    }
+
+    .home-page .welcome-page {
+        display: block;
+        padding: 36px 16px;
+    }
+
+    .home-page .welcome-content {
+        margin-bottom: 28px;
+    }
+
+    .home-page h1 {
+        margin-top: 0;
+        font-size: clamp(30px, 10vw, 38px);
+        line-height: 1.35;
+    }
+
+    .home-page .welcome-content p {
+        margin-bottom: 0;
+        font-size: 16px;
+    }
+
+    .home-page .features {
+        gap: 18px;
+    }
+
+    .home-page .feature {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
     header {
         padding: 20px;
     }

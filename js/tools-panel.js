@@ -9,7 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 工具面板收合功能
     if (toolsToggle && toolsPanel) {
         // 從 localStorage 獲取面板狀態
-        const isPanelCollapsed = localStorage.getItem('toolsPanelCollapsed') === 'true';
+        const savedPanelState = localStorage.getItem('toolsPanelCollapsed');
+        const isPanelCollapsed = savedPanelState === 'true'
+            || (savedPanelState === null && window.matchMedia('(max-width: 768px)').matches);
         
         // 如果之前是收起狀態，則套用收起樣式
         if (isPanelCollapsed) {

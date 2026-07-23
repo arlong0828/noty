@@ -22,10 +22,16 @@ try {
     $prefix = explode("@", $u_mail)[0];
     $today = date("Ymd");
 
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM notes WHERE note_id LIKE :pattern");
+    // 不能用 COUNT + 1：若中間的筆記曾被永久刪除，數量可能對應到
+    // 已存在的流水號，造成 PRIMARY KEY 重複。改取目前最大尾碼再加一。
+    $stmt = $pdo->prepare("
+        SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(note_id, '_', -1) AS UNSIGNED)), 0)
+        FROM notes
+        WHERE note_id LIKE :pattern
+    ");
     $stmt->execute(['pattern' => "{$prefix}_{$today}_%"]);
-    $count = $stmt->fetchColumn();
-    $newId = "{$prefix}_{$today}_" . ($count + 1);
+    $maxSequence = (int) $stmt->fetchColumn();
+    $newId = "{$prefix}_{$today}_" . ($maxSequence + 1);
 
     // 插入資料
     $stmt = $pdo->prepare("
@@ -47,8 +53,9 @@ try {
         "note_id" => $newId
     ]);
 } catch (Exception $e) {
+    http_response_code(500);
     echo json_encode([
         "status" => "error",
-        "message" => $e->getMessage()
+        "message" => "無法建立筆記，請稍後再試"
     ]);
 }

@@ -169,12 +169,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    fetch("api/get-note.php", {
+    window.noteDataPromise = fetch("api/get-note.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ note_id: noteId, u_mail: currentUser.u_mail })
     })
-        .then(res => res.json())
+        .then(res => res.json());
+
+    window.noteDataPromise
         .then(data => {
             if (data.status === 'success') {
                 const note = data.note;
@@ -895,15 +897,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const response = await fetch('api/get-note.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    note_id: noteId,
-                    u_mail: currentUser.u_mail
-                })
-            });
-            const result = await response.json();
+            const result = window.noteDataPromise
+                ? await window.noteDataPromise
+                : await fetch('api/get-note.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        note_id: noteId,
+                        u_mail: currentUser.u_mail
+                    })
+                }).then(response => response.json());
 
             if (result.status === "success") {
                 let note = result.note;
@@ -3313,9 +3316,17 @@ if (chartsDataDiv) {
 // 生成筆記
 function showInputAtCursor() {
     let selection = window.getSelection();
-    if (!selection.rangeCount) return;
-
-    let range = selection.getRangeAt(0);
+    const editor = document.getElementById("editor");
+    let range;
+    if (selection.rangeCount && editor.contains(selection.anchorNode)) {
+        range = selection.getRangeAt(0);
+    } else {
+        range = document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        selection.removeAllRanges();
+        selection.addRange(range);
+    }
     lastRange = range.cloneRange(); // <--- 記錄游標位置
     let rect = range.getBoundingClientRect();
 
@@ -3339,7 +3350,8 @@ function showInputAtCursor() {
         inputSection.id = "floatingInputSection";
         inputSection.style.position = "absolute";
         inputSection.style.background = "white";
-        inputSection.style.width = "40%";
+        inputSection.style.width = "min(420px, calc(100vw - 20px))";
+        inputSection.style.boxSizing = "border-box";
         inputSection.style.padding = "10px";
         inputSection.style.zIndex = "1000";
         inputSection.style.display = "flex";
@@ -3357,8 +3369,15 @@ function showInputAtCursor() {
         button.textContent = "送出";
         button.onclick = callChatAPI;
 
+        let cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.textContent = "取消";
+        cancelButton.className = "generate-note-cancel";
+        cancelButton.onclick = () => inputSection.remove();
+
         inputSection.appendChild(input);
         inputSection.appendChild(button);
+        inputSection.appendChild(cancelButton);
 
         document.body.appendChild(inputSection);
     }
@@ -3378,8 +3397,15 @@ function showInputAtCursor() {
         if (newTop < 0) newTop = 10; // 避免超出頂部
     }
 
-    inputSection.style.top = `${newTop}px`;
-    inputSection.style.left = `${Math.max(newLeft, 10)}px`;
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        inputSection.style.position = "fixed";
+        inputSection.style.top = "50%";
+        inputSection.style.left = "50%";
+        inputSection.style.transform = "translate(-50%, -50%)";
+    } else {
+        inputSection.style.top = `${newTop}px`;
+        inputSection.style.left = `${Math.max(newLeft, 10)}px`;
+    }
 
     inputSection.querySelector('input').focus();
 }
@@ -3399,7 +3425,7 @@ function callChatAPI() {
         showinputbtn.className = "tool-btn";
     }
 
-    const url = "http://140.133.74.247:1234/v1/chat/completions";
+    const url = "/analysis-api/chat";
 
     const data = {
         model: "RichardErkhov/MediaTek-Research_-_Breeze-7B-32k-Instruct-v1_0-gguf/Breeze-7B-32k-Instruct-v1_0.Q4_0.gguf",
@@ -3439,7 +3465,13 @@ function callChatAPI() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
     })
-        .then(response => response.json())
+        .then(async response => {
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.message || "生成服務目前無法使用");
+            }
+            return result;
+        })
         .then(data => {
             const responseText = data?.choices?.[0]?.message?.content || "未收到有效回應";
             // 將回應內容依照換行分段
@@ -3468,7 +3500,7 @@ function callChatAPI() {
         })
         .catch(error => {
             console.error("API 錯誤", error);
-            loadingMessage.textContent = "產生失敗，請重試";
+            loadingMessage.textContent = error.message || "產生失敗，請重試";
         });
 }
 
@@ -3639,7 +3671,7 @@ async function Contentbar(note_name) {
     console.log('編輯器內容:', editorbar);
 
     try {
-        const response = await fetch('http://localhost:5001/api', {
+        const response = await fetch('/analysis-api/api', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -3850,7 +3882,7 @@ async function Wacontentbar(name) {
     console.log('編輯器內容:', editorbar);
 
     try {
-        const response = await fetch('http://localhost:5001/api', {
+        const response = await fetch('/analysis-api/api', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

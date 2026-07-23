@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>編輯筆記 - Noty</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="css/style.css?v=20260723-3">
+    <link rel="stylesheet" href="css/notes.css?v=20260723-3">
     <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
-    <link rel="stylesheet" href="css/edit-note.css">
+    <link rel="stylesheet" href="css/edit-note.css?v=20260723-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="css/favorite-styles.css">
     <link rel="stylesheet" href="css/download-page.css">
@@ -341,9 +341,9 @@
     <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/chart-helper.js"></script>
-    <script src="js/tools-panel.js"></script>
+    <script src="js/tools-panel.js?v=20260723-2"></script>
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
-    <script src="js/edit-note.js"></script>
+    <script src="js/edit-note.js?v=20260723-4"></script>
 
 
 
@@ -373,19 +373,28 @@
             const editorContent = document.getElementById('editor').innerHTML;
             console.log('編輯器內容:', editorContent);
             const submitBtn = document.getElementById("submitBtn");
+            const chatMessages = document.getElementById('chatMessages');
+            submitBtn.disabled = true;
+            if (chatMessages) {
+                chatMessages.innerHTML = '<div class="chat-message ai">正在分析筆記內容…</div>';
+            }
 
             // 發送到後端
-            fetch('http://127.0.0.1:5001/api', {
+            fetch('/analysis-api/api', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ content: editorContent }),
             })
-                .then(response => response.json())
+                .then(async response => {
+                    const data = await response.json();
+                    if (!response.ok) {
+                        throw new Error(data.message || '處理失敗，請稍後再試！');
+                    }
+                    return data;
+                })
                 .then(data => {
-                    const chatMessages = document.getElementById('chatMessages');
-
                     if (chatMessages) {
                         // 清空舊的關鍵字與搜尋結果
                         chatMessages.innerHTML = '';
@@ -438,9 +447,11 @@
                         chatMessages.scrollTop = chatMessages.scrollHeight;
 
                         submitBtn.className = "tool-btn";
+                        submitBtn.disabled = false;
                     } else {
                         console.error("未找到 chatMessages 元素！");
                         submitBtn.className = "tool-btn";
+                        submitBtn.disabled = false;
                     }
                 })
                 .catch(error => {
@@ -450,7 +461,8 @@
                     if (chatMessages) {
                         const errorDiv = document.createElement('div');
                         errorDiv.className = 'chat-message ai';
-                        errorDiv.textContent = '提取過程中發生錯誤，請稍後再試！';
+                        chatMessages.innerHTML = '';
+                        errorDiv.textContent = error.message || '提取過程中發生錯誤，請稍後再試！';
                         chatMessages.appendChild(errorDiv);
 
                         // 自動滾動到最新消息
@@ -458,6 +470,7 @@
                     }
 
                     submitBtn.className = "tool-btn";
+                    submitBtn.disabled = false;
                 });
         });
     </script>
