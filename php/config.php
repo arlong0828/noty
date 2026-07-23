@@ -1,10 +1,16 @@
 <?php
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
-$host = 'localhost';
-$dbname = 'noty_db';
-$username = 'root';
-$password = ''; 
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'noty_db';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
+
+// 保留 mysqli API 所使用的變數名稱。
+$db_host = $host;
+$db_name = $dbname;
+$db_user = $username;
+$db_pass = $password;
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);

@@ -22,7 +22,7 @@ try {
 
     // 預備更新語句，加上使用者驗證
     $stmt = $pdo->prepare("UPDATE notes SET note_name = ?, content = ?, last_update_time = ?, myfavorite = ? WHERE note_id = ? AND create_by = ?");
-    $stmt->execute([$note_name, $content, $update_time, $myfavorit, $note_id, $u_mail]);
+    $stmt->execute([$note_name, $content, $update_time, $myfavorite, $note_id, $u_mail]);
 
     echo json_encode([
         "status" => "success",

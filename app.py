@@ -23,8 +23,7 @@ if system_type == 'Windows':
 elif system_type == 'Darwin':  # macOS 系統
     plt.rcParams['font.sans-serif'] = ['PingFang TC', 'Heiti TC', 'Hiragino Sans TC']
 else:
-    # 其他系統（例如 Linux）可以指定預設字體或忽略
-    plt.rcParams['font.sans-serif'] = ['Arial Unicode MS']
+    plt.rcParams['font.sans-serif'] = ['Noto Sans CJK TC', 'Noto Sans CJK JP', 'DejaVu Sans']
 # 防止負號 '-' 顯示成方塊
 plt.rcParams['axes.unicode_minus'] = False
 
@@ -250,4 +249,5 @@ def api():
     })
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    debug = os.getenv('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')
+    app.run(host='0.0.0.0', debug=debug, port=5001)
