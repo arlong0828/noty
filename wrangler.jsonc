@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noty",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "noty", "migrations_dir": "migrations" }],
+  "ai": { "binding": "AI" },
+  "vars": { "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it" },
+  "ratelimits": [
+    { "name": "AUTH_LIMIT", "namespace_id": "2001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "AI_LIMIT", "namespace_id": "2002", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

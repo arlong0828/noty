@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>註冊 - Noty</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/icon.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/icon.jpg" alt="Noty Logo" class="logo-img">
+        </div>
+    </header>
+    
+    <main class="welcome-page">
+        <div class="auth-form">
+            <h2>註冊 Noty</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <span class="fas fa-user"></span>
+                    <input type="text" class="form-field" id="username" placeholder="請輸入信箱 (Mail)" required>
+                </div>
+                <p id="reusernamehint" class="hintstyle"></p>
+
+                <div class="form-group">
+                    <span class="fas fa-lock"></span>
+                    <input type="password" class="form-field" id="password" placeholder="請輸入密碼（至少 8 個字）" minlength="8" required>
+                </div>
+                <p id="reuserpaswhint" class="hintstyle"></p>
+
+                <div class="form-group">
+                    <span class="fas fa-unlock-alt"></span>
+                    <input type="password" class="form-field" id="checkpassword" placeholder="再次確認密碼" required>
+                </div>
+                <p id="reusercheckpaswhint" class="hintstyle"></p>
+
+                <button type="submit" class="auth-button">註冊</button>
+            </form>
+            <p class="auth-link">已有帳號？<a href="login.html">登入</a></p>
+        </div>
+        <dialog id="infoModal" class="setdialog">
+            <p class="dialogtext">註冊成功！請登入</p>
+            <button id="close" class="dialogbtn">關 閉</button>
+            <button id="gointo" class="dialogbtn goin">前往登入</button>  
+        </dialog>
+    </main>
+    <script src="js/register.js"></script>
+</body>
+</html>

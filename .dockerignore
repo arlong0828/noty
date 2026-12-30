@@ -1,7 +1,0 @@
-.git
-.gitignore
-.venv
-__pycache__
-*.py[cod]
-socket.io/node_modules
-socket.io/npm-debug.log
