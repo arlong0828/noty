@@ -259,6 +259,7 @@ const routes = {
           { role: 'user', content: prompt },
         ],
         max_tokens: 2048,
+        chat_template_kwargs: { enable_thinking: false }, // thinking made a short note take over 30 seconds
       });
       const content = result?.choices?.[0]?.message?.content ?? result?.response;
       if (content) return { content };
