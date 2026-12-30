@@ -1,6 +1,5 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { getPlatformProxy } from 'wrangler';
 import worker from '../worker/index.js';
 
@@ -11,8 +10,6 @@ const allow = { limit: async () => ({ success: true }) };
 before(async () => {
   proxy = await getPlatformProxy({ configPath: new URL('wrangler.test.jsonc', import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/, ''), persist: false });
   const { DB } = proxy.env;
-  const sql = readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
-  for (const statement of sql.split(';')) if (statement.trim()) await DB.prepare(statement).run();
   env = { DB, AUTH_LIMIT: allow, AI_LIMIT: allow, AI_MODEL: 'test', AI: { run: async () => ({ response: '• 重點' }) } };
 });
 after(() => proxy.dispose());
@@ -30,6 +27,10 @@ function client() {
     return { ...(await response.json()), status: response.status, set, cookie };
   };
 }
+
+test('an empty database gets its tables on the first request', async () => {
+  assert.equal((await client()('login', { username: 'first@x.tw', password: 'wrong' })).status, 401);
+});
 
 async function member(mail) {
   const api = client();

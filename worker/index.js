@@ -1,4 +1,5 @@
 import { currentUser, endSession, hashPassword, startSession, verifyPassword } from './auth.js';
+import { createTables, isMissingTable } from './schema.js';
 
 const SET_TYPES = [
   { set_type_id: 'work', set_type_name: '工作' },
@@ -331,11 +332,22 @@ async function handle(request, env, headers) {
   return routes[name]({ ...context, mail, input: await readInput(request) });
 }
 
+async function handleWithTables(request, env, headers) {
+  const retry = request.clone();
+  try {
+    return await handle(request, env, headers);
+  } catch (error) {
+    if (!isMissingTable(error)) throw error;
+    await createTables(env.DB);
+    return handle(retry, env, headers);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const headers = new Headers({ 'Cache-Control': 'no-store' });
     try {
-      return Response.json(await handle(request, env, headers), { headers });
+      return Response.json(await handleWithTables(request, env, headers), { headers });
     } catch (error) {
       if (!(error instanceof UserError)) console.error(error);
       const known = error instanceof UserError;
